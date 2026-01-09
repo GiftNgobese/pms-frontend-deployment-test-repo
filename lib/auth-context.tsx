@@ -104,7 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string) => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://pms-drf-latest-backend.onrender.com';
       const response = await fetch(`${apiUrl}/auth/login/`, {
         method: 'POST',
         headers: {
@@ -162,7 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error('No refresh token available');
       }
 
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://pms-drf-latest-backend.onrender.com';
       const response = await fetch(`${apiUrl}/api/auth/token/refresh/`, {
         method: 'POST',
         headers: {
